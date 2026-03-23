@@ -30,9 +30,7 @@ import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import CloseIcon from "@mui/icons-material/Close";
 
 export default function MyClients() {
-
-
-  const [clients, setClients] = useState([]);   
+  const [clients, setClients] = useState([]);
 
   const [open, setOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
@@ -49,7 +47,6 @@ export default function MyClients() {
     status: "Active",
   });
 
-
   useEffect(() => {
     fetchClients();
   }, []);
@@ -62,7 +59,6 @@ export default function MyClients() {
       console.log("Error fetching clients:", error);
     }
   };
-
 
   const openAdd = () => {
     setEditIndex(null);
@@ -84,49 +80,55 @@ export default function MyClients() {
     setOpen(true);
   };
 
-  // const handleSave = () => {
-  //   if (editIndex === null) {
-  //     setClients([...clients, form]);
-  //   } else {
-  //     const updated = [...clients];
-  //     updated[editIndex] = form;
-  //     setClients(updated);
-  //   }
-  //   setOpen(false);
-  // };
-
   const handleSave = async () => {
-  try {
-    if (editIndex === null) {
-      await axios.post("http://127.0.0.1:8000/collaboration", form);
-    } else {
-      const id = clients[editIndex]._id;
-      await axios.put(`http://127.0.0.1:8000/collaboration/${id}`, form);
+    try {
+      if (editIndex === null) {
+        await axios.post("http://127.0.0.1:8000/collaboration", form);
+      } else {
+        const id = clients[editIndex]._id;
+        await axios.put(`http://127.0.0.1:8000/collaboration/${id}`, form);
+      }
+
+      fetchClients(); // refresh table
+      setOpen(false);
+    } catch (error) {
+      console.log("Error saving:", error);
     }
+  };
 
-    fetchClients();  // refresh table
-    setOpen(false);
-
-  } catch (error) {
-    console.log("Error saving:", error);
-  }
-};
-
-  
   const openDelete = (index) => {
     setDeleteIndex(index);
     setDeleteOpen(true);
   };
 
-  const confirmDelete = () => {
-    setClients(clients.filter((_, i) => i !== deleteIndex));
-    setDeleteOpen(false);
+  const confirmDelete = async () => {
+    try {
+      const id = clients[deleteIndex]._id;
+      await axios.delete(`http://127.0.0.1:8000/collaboration/${id}`);
+
+      // Remove from state after successful delete
+      setClients(clients.filter((_, i) => i !== deleteIndex));
+      setDeleteOpen(false);
+    } catch (error) {
+      console.log("Error deleting client:", error);
+    }
   };
 
   return (
     <Box>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
-        <Typography variant="h5" fontWeight="bold" display="flex" alignItems="center" gap={1}>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        mb={3}
+      >
+        <Typography
+          variant="h5"
+          fontWeight="bold"
+          display="flex"
+          alignItems="center"
+          gap={1}
+        >
           <PeopleAltIcon color="success" />
           My Clients
         </Typography>
@@ -143,41 +145,53 @@ export default function MyClients() {
 
       <Grid container spacing={3} mb={4}>
         {[
-          { t: "Total Clients", v: clients.length, s: "All registered clients" },
+          {
+            t: "Total Clients",
+            v: clients.length,
+            s: "All registered clients",
+          },
           {
             t: "Active Clients",
-            v: clients.filter(c => c.status === "Active").length,
-            s: "Ongoing projects"
+            v: clients.filter((c) => c.status === "Active").length,
+            s: "Ongoing projects",
           },
           {
             t: "Industries",
-            v: new Set(clients.map(c => c.industry)).size,
-            s: "Different sectors"
+            v: new Set(clients.map((c) => c.industry)).size,
+            s: "Different sectors",
           },
           {
             t: "Completed Projects",
-            v: clients.filter(c => c.status === "Completed").length,
-            s: "Delivered successfully"
+            v: clients.filter((c) => c.status === "Completed").length,
+            s: "Delivered successfully",
           },
         ].map((m, i) => (
           <Grid key={i} size={{ xs: 12, md: 3 }}>
             <Card sx={{ borderRadius: 3 }}>
               <CardContent>
                 <Typography>{m.t}</Typography>
-                <Typography variant="h3" fontWeight="bold" sx={{ color: "#1f4d3a", my: 1 }}>
+                <Typography
+                  variant="h3"
+                  fontWeight="bold"
+                  sx={{ color: "#1f4d3a", my: 1 }}
+                >
                   {m.v}
                 </Typography>
                 <Typography color="text.secondary">{m.s}</Typography>
                 <Box display="flex" gap={1} mt={2}>
                   <Chip label="+0 today" color="success" size="small" />
-                  <Chip label="↑ 0%" color="success" size="small" variant="outlined" />
+                  <Chip
+                    label="↑ 0%"
+                    color="success"
+                    size="small"
+                    variant="outlined"
+                  />
                 </Box>
               </CardContent>
             </Card>
           </Grid>
         ))}
       </Grid>
-
 
       <Card>
         <CardContent>
@@ -188,14 +202,30 @@ export default function MyClients() {
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell><b>Company</b></TableCell>
-                <TableCell><b>Contact Person</b></TableCell>
-                <TableCell><b>Email</b></TableCell>
-                <TableCell><b>Industry</b></TableCell>
-                <TableCell><b>Project</b></TableCell>
-                <TableCell><b>Start Date</b></TableCell>
-                <TableCell><b>Status</b></TableCell>
-                <TableCell><b>Actions</b></TableCell>
+                <TableCell>
+                  <b>Company</b>
+                </TableCell>
+                <TableCell>
+                  <b>Contact Person</b>
+                </TableCell>
+                <TableCell>
+                  <b>Email</b>
+                </TableCell>
+                <TableCell>
+                  <b>Industry</b>
+                </TableCell>
+                <TableCell>
+                  <b>Project</b>
+                </TableCell>
+                <TableCell>
+                  <b>Start Date</b>
+                </TableCell>
+                <TableCell>
+                  <b>Status</b>
+                </TableCell>
+                <TableCell>
+                  <b>Actions</b>
+                </TableCell>
               </TableRow>
             </TableHead>
 
@@ -226,13 +256,16 @@ export default function MyClients() {
                 </TableRow>
               ))}
             </TableBody>
-
           </Table>
         </CardContent>
       </Card>
 
-      <Dialog open={open} onClose={() => setOpen(false)} maxWidth="md" fullWidth>
-
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        maxWidth="md"
+        fullWidth
+      >
         <DialogTitle sx={{ bgcolor: "#1f4d3a", color: "#fff" }}>
           {editIndex === null ? "Add Client" : "Edit Client"}
           <IconButton
@@ -245,37 +278,46 @@ export default function MyClients() {
 
         <DialogContent sx={{ mt: 2 }}>
           <Grid container spacing={2}>
-
             <Grid size={{ xs: 12, md: 6 }}>
-              <TextField fullWidth label="Company Name"
+              <TextField
+                fullWidth
+                label="Company Name"
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
               />
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <TextField fullWidth label="Contact Person"
+              <TextField
+                fullWidth
+                label="Contact Person"
                 value={form.contact}
                 onChange={(e) => setForm({ ...form, contact: e.target.value })}
               />
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <TextField fullWidth label="Email"
+              <TextField
+                fullWidth
+                label="Email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <TextField fullWidth label="Industry"
+              <TextField
+                fullWidth
+                label="Industry"
                 value={form.industry}
                 onChange={(e) => setForm({ ...form, industry: e.target.value })}
               />
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <TextField fullWidth label="Project"
+              <TextField
+                fullWidth
+                label="Project"
                 value={form.project}
                 onChange={(e) => setForm({ ...form, project: e.target.value })}
               />
@@ -287,7 +329,9 @@ export default function MyClients() {
                 fullWidth
                 label="Start Date"
                 InputLabelProps={{ shrink: true }}
-                onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, startDate: e.target.value })
+                }
               />
             </Grid>
 
@@ -303,21 +347,27 @@ export default function MyClients() {
                 <MenuItem value="Completed">Completed</MenuItem>
               </TextField>
             </Grid>
-
           </Grid>
         </DialogContent>
 
         <DialogActions sx={{ p: 2 }}>
           <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button variant="contained" sx={{ bgcolor: "#1f4d3a" }} onClick={handleSave}>
+          <Button
+            variant="contained"
+            sx={{ bgcolor: "#1f4d3a" }}
+            onClick={handleSave}
+          >
             {editIndex === null ? "Add Client" : "Update Client"}
           </Button>
         </DialogActions>
-
       </Dialog>
 
-      <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} maxWidth="sm" fullWidth>
-
+      <Dialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
         <DialogTitle sx={{ bgcolor: "#1f4d3a", color: "#fff" }}>
           Confirm Delete
         </DialogTitle>
@@ -335,9 +385,7 @@ export default function MyClients() {
             Delete
           </Button>
         </DialogActions>
-
       </Dialog>
-
     </Box>
   );
 }

@@ -9,6 +9,6 @@ collaboration_collection = db["collaboration"]
 profile_collection = db["profile"]
 equipment_collection = db["equipment"]
 labbooking_collection = db["labbooking"]
-
+dashboard_collection = db["dashboard"]
 
 

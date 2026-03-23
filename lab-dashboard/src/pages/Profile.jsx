@@ -147,11 +147,7 @@ const handleUpdateSubmit = async () => {
   }
 };
 
-const handleEdit = (lab) => {
-  setFormData(lab);        // fill form
-  setEditId(lab._id);     // store id
-  setIsEditMode(true);    // ✅ switch to update button
-};
+
 
   /* -------- RESET BUTTON -------- */
 const handleReset = () => {

@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import List, Optional
+from datetime import date
 
 # Profile schema
 class Profile(BaseModel):
@@ -14,7 +15,6 @@ class Profile(BaseModel):
     city: str
     area: str
     pincode: str
-    systems: str
     systems: Optional[str] = ""
     internet: Optional[str] = ""
     facilities: Optional[List[str]] = []
@@ -33,15 +33,29 @@ class Collaboration(BaseModel):
 
 # Equipment schema
 class Equipment(BaseModel):
-    nameoftheequipment: str
-    numberofequipments: int
+    equipmentName: str
+    labName: str
+    category: str
+    quantity: int
+    condition: str
+    purchaseDate: str
+    status: str
 
 
 # Lab booking schema
 class LabBooking(BaseModel):
-    date: str
-    day: str
-    time: str
-    mode:str
+   name: str
+   email: str
+   phone_number: str
+   organization_name: str
+   usertype: str
+   labtype: str
+   booking_date:date
+   timeslot: str
+   duration: str
+   purpose: str
+   numberofparticipants: int
+   equipmentrequired: Optional[List[str]] = []
+   additionalnotes: Optional[str] = ""
     
 
